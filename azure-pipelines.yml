@@ -1,30 +1,35 @@
 trigger:
-- master
-- vue-3
+  - master
+  - vue-3
 
 pool:
-  name: 'richmond-server'
+  name: 'richmond-server' # or 'ubuntu-latest' if you want Microsoft-hosted agents
 
 variables:
-  GOBIN:  '$(system.defaultWorkingDirectory)/bin'
+  GOBIN: '$(System.DefaultWorkingDirectory)/bin'
 
 steps:
-- script: |
-    mkdir -p '$(GOBIN)'
-    echo '##vso[task.prependpath]$(GOBIN)'
-  displayName: '[PIPELINE] Set up Go environment'
+  # Install Go
+  - task: UseGoVersion@0
+    inputs:
+      version: '1.23.x' # or your required version
+      addToPath: true
+    displayName: '[PIPELINE] Install Go'
 
-- script: |
-    go version
-    if [ ! -f go.mod ]; then
-        go mod init richmondpapersupply.co.uk # replace with your module path
-    fi
-    go mod tidy
-    go mod download
-    if [ -f Gopkg.toml ]; then
-        curl https://raw.githubusercontent.com/golang/dep/master/install.sh | sh
-        dep ensure
-    fi
-    go build -v .
-  workingDirectory: '$(system.defaultWorkingDirectory)'
-  displayName: '[PIPELINE] Run build'
+  # Confirm Go setup and prepare environment
+  - script: |
+      mkdir -p "$(GOBIN)"
+      echo "##vso[task.prependpath]$(GOBIN)"
+      go version
+    displayName: '[PIPELINE] Verify Go installation'
+
+  # Build your Go app
+  - script: |
+      if [ ! -f go.mod ]; then
+          go mod init richmondpapersupply.co.uk
+      fi
+      go mod tidy
+      go mod download
+      go build -v .
+    workingDirectory: '$(System.DefaultWorkingDirectory)'
+    displayName: '[PIPELINE] Build Go app'
