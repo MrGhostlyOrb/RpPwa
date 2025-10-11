@@ -1,5 +1,6 @@
 trigger:
 - master
+- vue-3
 
 pool:
   name: 'default'
