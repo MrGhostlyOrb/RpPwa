@@ -21,8 +21,11 @@ func main() {
 	cdnURL := os.Getenv("CDN_URL")
 	address := os.Getenv("ADDRESS")
 
+	http.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./dist/assets"))))
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./dist/static"))))
+
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		tmpl, err := template.ParseFiles("./public/index.html")
+		tmpl, err := template.ParseFiles("./dist/src/pages/index.html")
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
@@ -41,7 +44,7 @@ func main() {
 	})
 
 	http.HandleFunc("/privacy", func(w http.ResponseWriter, r *http.Request) {
-		tmpl, err := template.ParseFiles("./public/privacy.html")
+		tmpl, err := template.ParseFiles("./dist/src/pages/privacy.html")
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
@@ -52,9 +55,6 @@ func main() {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 		}
 	})
-
-	fs := http.FileServer(http.Dir("./public/static"))
-	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
 	log.Printf("Starting server on http://%s:%s\n", address, port)
 	err := http.ListenAndServe(address+":"+port, nil)
