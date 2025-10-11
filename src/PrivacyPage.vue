@@ -2,7 +2,6 @@
 import TextCard from './components/TextCard.vue'
 import privacyHTML from '../public/privacy-policy.html?raw'
 import FooterCard from './components/FooterCard.vue'
-import DialogPopup from './components/CookiePopup.vue'
 
 const env = window.__ENV__ || {}
 console.log(env)
@@ -32,7 +31,6 @@ declare global {
     <TextCard title="Privacy" :body="privacyHTML" />
     <FooterCard />
   </main>
-  <DialogPopup />
 </template>
 
 <style scoped>

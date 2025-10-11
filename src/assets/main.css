@@ -138,6 +138,10 @@ header {
   text-align: center;
 }
 
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.5); /* semi-transparent black */
+}
+
 .right {
   justify-content: flex-end;
 }

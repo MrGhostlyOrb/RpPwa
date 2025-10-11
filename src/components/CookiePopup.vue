@@ -3,32 +3,38 @@ import { onMounted, ref } from 'vue'
 import TextCard, { type ButtonItem } from './TextCard.vue'
 
 const cookiesAccepted = ref(false)
+const cookieDialog = ref<HTMLDialogElement | null>(null)
 
 onMounted(() => {
   cookiesAccepted.value = sessionStorage.getItem('pageLoad') === 'true'
+  if (!cookiesAccepted.value && cookieDialog.value) {
+    cookieDialog.value.showModal()
+  }
 })
 
 const acceptCookies = () => {
   sessionStorage.setItem('pageLoad', 'true')
   cookiesAccepted.value = true
+  cookieDialog.value?.close()
 }
 
 const rejectCookies = () => {
   sessionStorage.setItem('pageLoad', 'false')
   cookiesAccepted.value = true
+  cookieDialog.value?.close()
 }
 
-const cookiesAcceptButton: ButtonItem = { type: 'button', function: acceptCookies, text: 'accept' }
+const cookiesAcceptButton: ButtonItem = { type: 'button', function: ()=> acceptCookies(), text: 'accept' }
 
 const cookiesDeclineButton: ButtonItem = {
   type: 'button',
-  function: rejectCookies,
+  function: () => rejectCookies(),
   text: 'decline',
 }
 </script>
 
 <template>
-    <dialog class="modal" :open="!cookiesAccepted">
+    <dialog class="modal" ref="cookieDialog">
     <TextCard
       action-location="center"
       title="Cookies!"
