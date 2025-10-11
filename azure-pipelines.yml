@@ -3,7 +3,7 @@ trigger:
 - vue-3
 
 pool:
-  name: 'default'
+  name: 'richmond-server'
 
 variables:
   GOBIN:  '$(system.defaultWorkingDirectory)/bin'
