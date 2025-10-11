@@ -1,7 +1,7 @@
 version: '3.8'
 services:
   richmond-paper-supply-website:
-    container_name: richmond-paper-supply-website
+    container_name: richmond-paper-supply-website-staging
     build:
       context: .
       dockerfile: Dockerfile
