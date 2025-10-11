@@ -9,17 +9,15 @@ variables:
   GOBIN: '$(System.DefaultWorkingDirectory)/bin'
 
 steps:
-# 1️⃣ Set up Go environment
 - script: |
     mkdir -p '$(GOBIN)'
     echo '##vso[task.prependpath]$(GOBIN)'
-  displayName: '[PIPELINE] Set up Go environment'
+  displayName: 'Set up Go environment'
 
-# 2️⃣ Build Go backend
 - script: |
     go version
     if [ ! -f go.mod ]; then
-        go mod init richmondpapersupply.co.uk # replace with your module path
+        go mod init richmondpapersupply.co.uk
     fi
     go mod tidy
     go mod download
@@ -27,19 +25,15 @@ steps:
         curl https://raw.githubusercontent.com/golang/dep/master/install.sh | sh
         dep ensure
     fi
-    go build -o app -v .
+    go build -v .
   workingDirectory: '$(System.DefaultWorkingDirectory)'
-  displayName: '[PIPELINE] Build Go backend'
+  displayName: 'Build Go backend'
 
-# 3️⃣ Build Vite frontend
 - script: |
-    echo "🔧 Building Vite frontend..."
     npm ci
     npm run build
-  displayName: '[PIPELINE] Build Vite frontend'
+  displayName: 'Build Vite frontend'
 
-# 5️⃣ Verify everything built correctly
 - script: |
-    echo "✅ Build completed successfully."
     ls -la dist || true
-  displayName: '[PIPELINE] Verify output'
+  displayName: 'Verify output'
