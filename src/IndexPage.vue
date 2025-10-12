@@ -6,6 +6,7 @@ import ImageCard, { type ImageItem } from './components/ImageCard.vue'
 import FrameCard from './components/FrameCard.vue'
 import FooterCard from './components/FooterCard.vue'
 import CookiePopup from './components/CookiePopup.vue'
+import TopHeader from './components/TopHeader.vue'
 
 let deferredPrompt: BeforeInstallPromptEvent | null
 
@@ -58,13 +59,19 @@ const isAvaliable = () => {
 }
 const welcomeLinks: ListCardItem[] = [
   {
-    URL: isAvaliable() ? 'tel:01519331000' : undefined,
-    URLText: '0151 933 1000',
+    action: {
+      type: 'link',
+      URL: isAvaliable() ? 'tel:01519331000' : undefined,
+      text: '0151 933 1000',
+    },
     text: `Call Us - ${isAvaliable() ? 'Avalilable Now' : 'Unavaliable'}`,
   },
   {
-    URL: 'mailto:orders@richmondpapersupply.co.uk',
-    URLText: 'orders@richmondpapersupply.co.uk',
+    action: {
+      type: 'link',
+      URL: 'mailto:orders@richmondpapersupply.co.uk',
+      text: 'orders@richmondpapersupply.co.uk',
+    },
     text: 'Email Us',
   },
 ]
@@ -107,26 +114,22 @@ const installButton: ActionItem = {
   },
   icon: 'system_update',
 }
+const shopButton: ActionItem = {
+  type: 'link',
+  text: 'shop',
+  URL: '/shop',
+}
 </script>
 
 <template>
-  <header style="min-height: 60px">
-    <section
-      onclick="location.href='/'"
-      class=""
-      style="display: flex; gap: 5px; margin-left: 15px"
-    >
-      <span class="material-icons heading"> attach_file </span>
-      <a href="/" class="heading">Richmond Paper Supply</a>
-    </section>
-  </header>
+  <TopHeader />
   <br />
   <main>
     <TextCard
       title="Welcome to Richmond Paper Supply"
       body="Founded 1936, supplying all your packaging
 								needs."
-      :actions="[installButton]"
+      :actions="[installButton, shopButton]"
     />
     <ListCard :listCardItems="welcomeLinks" />
     <ImageCard :sources="[cokeBanner]" />

@@ -2,30 +2,11 @@
 import TextCard from './components/TextCard.vue'
 import privacyHTML from '../public/privacy-policy.html?raw'
 import FooterCard from './components/FooterCard.vue'
-
-const env = window.__ENV__ || {}
-console.log(env)
-
-declare global {
-  interface Window {
-    __ENV__?: {
-      CDN_URL?: string
-    }
-  }
-}
+import TopHeader from './components/TopHeader.vue'
 </script>
 
 <template>
-  <header style="min-height: 60px">
-    <section
-      onclick="location.href='/'"
-      class=""
-      style="display: flex; gap: 5px; margin-left: 15px"
-    >
-      <span class="material-icons heading"> attach_file </span>
-      <a href="/" class="heading">Richmond Paper Supply</a>
-    </section>
-  </header>
+  <TopHeader />
   <br />
   <main>
     <TextCard title="Privacy" :body="privacyHTML" />

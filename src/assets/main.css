@@ -29,9 +29,9 @@ main {
   gap: 16px;
 }
 
-a{
-    text-decoration: none;
-    color: cadetblue;
+a {
+  text-decoration: none;
+  color: cadetblue;
 }
 
 ul {
@@ -39,10 +39,10 @@ ul {
 }
 
 header {
-    width: 100%;
-    background-color: #ab47bc;
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
-    font-size: 15px;
+  width: 100%;
+  background-color: #ab47bc;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  font-size: 15px;
 }
 
 .text-card {
@@ -86,7 +86,6 @@ header {
   color: var(--button-text-colour);
   text-align: center;
   align-items: center;
-  margin: auto;
   justify-content: center;
   cursor: pointer;
   font-weight: bold;
@@ -97,6 +96,15 @@ header {
   display: flex;
   flex-direction: row;
   gap: 16px;
+  padding-top: 16px;
+}
+
+.list-flex {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-content: flex-start;
+  justify-content: flex-start;
 }
 
 .image-item {
@@ -139,7 +147,8 @@ header {
 }
 
 .modal::backdrop {
-  background-color: rgba(0, 0, 0, 0.5); /* semi-transparent black */
+  background-color: rgba(0, 0, 0, 0.5);
+  /* semi-transparent black */
 }
 
 .right {
@@ -156,6 +165,12 @@ header {
 
 .heading {
   color: var(--heading-text-colour);
-  font-size: 1.5rem; 
+  font-size: 1.5rem;
   line-height: 2
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
 }

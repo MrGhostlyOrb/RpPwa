@@ -18,7 +18,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: 'src/pages/index.html',
-        privacy: 'src/pages/privacy.html'
+        privacy: 'src/pages/privacy.html',
+        shop: 'src/pages/shop.html'
       }
     }
   }
