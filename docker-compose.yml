@@ -13,6 +13,7 @@ services:
       - PORT=4010
       - CDN_URL=https://cdn.richmondpapersupply.co.uk
       - ADDRESS=0.0.0.0
+      - ENVIRONMENT=testing
 networks:
   reverse-proxy:
     external: true

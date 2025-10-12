@@ -5,17 +5,6 @@ import TopHeader from './components/TopHeader.vue'
 import { useShopStoreWithSessionSync } from './stores/shopStore'
 import router from './router'
 
-const env = window.__ENV__ || {}
-console.log(env)
-
-declare global {
-  interface Window {
-    __ENV__?: {
-      CDN_URL?: string
-    }
-  }
-}
-
 const shopStore = useShopStoreWithSessionSync()
 
 const orderSent = ref(false)

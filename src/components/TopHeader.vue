@@ -1,4 +1,7 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+
+const env = window.__ENV__ || {}
+</script>
 
 <template>
   <header style="min-height: 60px">
@@ -11,4 +14,5 @@
       <a href="/" class="heading">Richmond Paper Supply</a>
     </section>
   </header>
+  <p v-if="env.ENVIRONMENT !== 'production'" style="background-color: yellow; color: black; text-align: center; font-weight: bold;">THIS IS A TESTING WEBSITE AND IS NOT INTENDED FOR PUBLIC USE</p>
 </template>

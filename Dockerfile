@@ -1,4 +1,4 @@
-FROM golang:1.23.1 AS builder
+FROM golang:1.25.2 AS builder
 
 # Install Node.js (for Vite)
 RUN apt-get update && apt-get install -y curl \
@@ -23,7 +23,7 @@ RUN npm run build
 WORKDIR /app
 RUN CGO_ENABLED=0 GOOS=linux go build -o /richmond-paper-supply-website
 
-FROM debian:bullseye-slim
+FROM debian:bookworm-slim
 
 # Copy Go binary
 COPY --from=builder /richmond-paper-supply-website /richmond-paper-supply-website

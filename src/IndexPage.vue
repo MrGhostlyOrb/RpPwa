@@ -31,14 +31,15 @@ interface BeforeInstallPromptEvent extends Event {
 
 declare global {
   interface WindowEventMap {
-    beforeinstallprompt: BeforeInstallPromptEvent
+    beforeinstallprompt: BeforeInstallPromptEvent;
   }
 }
 
 declare global {
   interface Window {
     __ENV__?: {
-      CDN_URL?: string
+      CDN_URL?: string;
+      ENVIRONMENT?: string;
     }
   }
 }

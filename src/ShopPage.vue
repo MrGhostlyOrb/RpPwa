@@ -7,15 +7,6 @@ import TopHeader from './components/TopHeader.vue'
 import { useShopStore } from './stores/shopStore'
 
 const env = window.__ENV__ || {}
-console.log(env)
-
-declare global {
-  interface Window {
-    __ENV__?: {
-      CDN_URL?: string
-    }
-  }
-}
 
 const shopStore = useShopStore()
 
