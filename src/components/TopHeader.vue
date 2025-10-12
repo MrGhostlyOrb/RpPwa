@@ -14,5 +14,5 @@ const env = window.__ENV__ || {}
       <a href="/" class="heading">Richmond Paper Supply</a>
     </section>
   </header>
-  <p v-if="env.ENVIRONMENT !== 'production'" style="background-color: yellow; color: black; text-align: center; font-weight: bold;">THIS IS A TESTING WEBSITE AND IS NOT INTENDED FOR PUBLIC USE</p>
+  <p v-if="env.ENVIRONMENT !== 'production'" style="background-color: yellow; color: black; text-align: center; font-weight: bold;">THIS IS A TESTING WEBSITE AND IS NOT INTENDED FOR PUBLIC USE - ORDERS WILL NOT BE FULFILLED</p>
 </template>
