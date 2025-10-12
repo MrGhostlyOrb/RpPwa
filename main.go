@@ -22,6 +22,7 @@ func main() {
 	port := os.Getenv("PORT")
 	cdnURL := os.Getenv("CDN_URL")
 	address := os.Getenv("ADDRESS")
+	environment := os.Getenv("ENVIRONMENT")
 
 	http.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./dist/assets"))))
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./dist/static"))))
@@ -35,8 +36,10 @@ func main() {
 
 		data := struct {
 			CDNURL string
+			ENVIRONMENT string
 		}{
 			CDNURL: cdnURL,
+			ENVIRONMENT: environment,
 		}
 
 		err = tmpl.Execute(w, data)
@@ -67,8 +70,10 @@ func main() {
 
 		data := struct {
 			CDNURL string
+			ENVIRONMENT string
 		}{
 			CDNURL: cdnURL,
+			ENVIRONMENT: environment,
 		}
 
 		err = tmpl.Execute(w, data)
@@ -86,8 +91,10 @@ func main() {
 
 		data := struct {
 			CDNURL string
+			ENVIRONMENT string
 		}{
 			CDNURL: cdnURL,
+			ENVIRONMENT: environment,
 		}
 
 		err = tmpl.Execute(w, data)
