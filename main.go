@@ -1,21 +1,51 @@
 package main
 
 import (
+	"compress/gzip"
 	"fmt"
 	"html/template"
 	"io"
 	"log"
 	"net/http"
 	"os"
+	"strings"
 
 	"github.com/joho/godotenv"
 )
+
+type gzipResponseWriter struct {
+	io.Writer
+	http.ResponseWriter
+}
 
 func init() {
 	err := godotenv.Load()
 	if err != nil {
 		log.Println("Error loading .env file... " + err.Error())
 	}
+}
+
+func (w gzipResponseWriter) Write(b []byte) (int, error) {
+	return w.Writer.Write(b)
+}
+
+func gzipMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") {
+			next.ServeHTTP(w, r)
+			return
+		}
+		w.Header().Set("Content-Encoding", "gzip")
+		gz := gzip.NewWriter(w)
+		defer func() {
+			err := gz.Close()
+			if err != nil {
+				log.Println("Error closing gzip writer:", err)
+			}
+		}()
+		gzw := gzipResponseWriter{Writer: gz, ResponseWriter: w}
+		next.ServeHTTP(gzw, r)
+	})
 }
 
 func main() {
@@ -35,16 +65,17 @@ func main() {
 		}
 
 		data := struct {
-			CDNURL string
+			CDNURL      string
 			ENVIRONMENT string
 		}{
-			CDNURL: cdnURL,
+			CDNURL:      cdnURL,
 			ENVIRONMENT: environment,
 		}
 
 		err = tmpl.Execute(w, data)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
 		}
 	})
 
@@ -58,6 +89,7 @@ func main() {
 		err = tmpl.Execute(w, nil)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
 		}
 	})
 
@@ -69,16 +101,17 @@ func main() {
 		}
 
 		data := struct {
-			CDNURL string
+			CDNURL      string
 			ENVIRONMENT string
 		}{
-			CDNURL: cdnURL,
+			CDNURL:      cdnURL,
 			ENVIRONMENT: environment,
 		}
 
 		err = tmpl.Execute(w, data)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
 		}
 	})
 
@@ -90,26 +123,34 @@ func main() {
 		}
 
 		data := struct {
-			CDNURL string
+			CDNURL      string
 			ENVIRONMENT string
 		}{
-			CDNURL: cdnURL,
+			CDNURL:      cdnURL,
 			ENVIRONMENT: environment,
 		}
 
 		err = tmpl.Execute(w, data)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
 		}
 	})
 
 	http.HandleFunc("/order", func(w http.ResponseWriter, r *http.Request) {
-		body, _ := io.ReadAll(r.Body)
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+
 		fmt.Println(string(body))
 	})
 
+	handler := gzipMiddleware(http.DefaultServeMux)
+
 	log.Printf("Starting server on http://%s:%s\n", address, port)
-	err := http.ListenAndServe(address+":"+port, nil)
+	err := http.ListenAndServe(address+":"+port, handler)
 	if err != nil {
 		log.Fatal(err)
 	}

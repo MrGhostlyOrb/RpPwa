@@ -86,7 +86,7 @@ const basketButton = computed<ActionItem>(() => ({
   <br />
   <main>
     <form @submit="filterProducts">
-      <input class="text-card" type="text" placeholder="Search products" v-model="searchQuery" />
+      <input name="product-search" class="text-card" type="text" placeholder="Search products" v-model="searchQuery" />
     </form>
     <ProductList :products="filteredProducts" />
     <FooterCard />
