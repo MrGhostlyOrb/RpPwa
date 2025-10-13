@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CardTitle from './CardTitle.vue';
 import UserAction, { type ActionItem, type ActionLocation } from './UserAction.vue'
 defineProps<{
   title?: string
@@ -10,8 +11,8 @@ defineProps<{
 
 <template>
   <div class="text-card">
-    <h1>{{ title }}</h1>
+    <CardTitle v-if="title" :text="title"/>
     <p v-html="body"></p>
-    <UserAction :actions="actions" :action-location="actionLocation"/>
+    <UserAction :actions="actions" :action-location="actionLocation" :hasTopMargin="!!(title || body)"/>
   </div>
 </template>

@@ -32,11 +32,12 @@ export type ActionStyle = 'link' | 'button' | 'floating';
 defineProps<{
   actions?: ActionItem[] | undefined;
   actionLocation?: ActionLocation | undefined;
+  hasTopMargin?: boolean | undefined;
 }>()
 </script>
 
 <template>
-  <div v-if="actions" :class="`${actionLocation ?? ''} action-container`">
+  <div v-if="actions" :class="`${actionLocation ?? ''} action-container ${hasTopMargin ? 'top-margin' : ''}`">
       <div v-for="(action, index) in actions" :key="index">
         <a :class="`action ${action.style}`" v-if="action.type === 'link'" :href="action.URL"><span v-if="action.icon" class="material-icons" style="padding-right: 5px">{{
             action.icon

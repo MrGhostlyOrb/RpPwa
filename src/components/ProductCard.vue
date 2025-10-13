@@ -33,6 +33,6 @@ const addToBasketButton:ActionItem = {
     <h1>{{ product.name }}</h1>
     <p v-html="product.description"></p>
     <b>£{{ product.price }} excluding VAT</b>
-    <UserAction :actions="[addToBasketButton]"/>
+    <UserAction :actions="[addToBasketButton]" :has-top-margin="true"/>
   </div>
 </template>

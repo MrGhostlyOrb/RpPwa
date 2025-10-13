@@ -1,13 +1,15 @@
 <script setup lang="ts">
+import CardTitle from './CardTitle.vue';
+
 defineProps<{
-  title: string
+  title?: string
   source: URL
 }>()
 </script>
 
 <template>
   <div class="text-card">
-    <h1>{{ title }}</h1>
+    <CardTitle v-if="title" :text="title"/>
     <iframe
       class="frame"
       :title="title"
