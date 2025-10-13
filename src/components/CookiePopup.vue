@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import TextCard, { type ButtonItem } from './TextCard.vue'
+import TextCard from './TextCard.vue'
+import type { ButtonItem } from './UserAction.vue'
 
 const cookiesAccepted = ref(false)
 const cookieDialog = ref<HTMLDialogElement | null>(null)
@@ -24,17 +25,23 @@ const rejectCookies = () => {
   cookieDialog.value?.close()
 }
 
-const cookiesAcceptButton: ButtonItem = { type: 'button', function: ()=> acceptCookies(), text: 'accept' }
+const cookiesAcceptButton: ButtonItem = {
+  type: 'button',
+  function: () => acceptCookies(),
+  text: 'accept',
+  style: 'button',
+}
 
 const cookiesDeclineButton: ButtonItem = {
   type: 'button',
   function: () => rejectCookies(),
   text: 'decline',
+  style: 'button',
 }
 </script>
 
 <template>
-    <dialog class="modal" ref="cookieDialog">
+  <dialog class="modal" ref="cookieDialog">
     <TextCard
       action-location="center"
       title="Cookies!"

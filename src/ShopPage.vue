@@ -5,6 +5,7 @@ import type { Product } from './components/ProductCard.vue'
 import ProductList from './components/ProductList.vue'
 import TopHeader from './components/TopHeader.vue'
 import { useShopStore } from './stores/shopStore'
+import UserAction, { type ActionItem } from './components/UserAction.vue'
 
 const env = window.__ENV__ || {}
 
@@ -70,6 +71,14 @@ const filteredProducts = computed(() => {
 const filterProducts = (e: Event) => {
   e.preventDefault()
 }
+
+const basketButton = computed<ActionItem>(() => ({
+  type: "router-link",
+  icon: "shopping_basket",
+  style: "floating",
+  URL: "/basket",
+  text: `View Basket (${totalProducts.value})`,
+}))
 </script>
 
 <template>
@@ -81,39 +90,6 @@ const filterProducts = (e: Event) => {
     </form>
     <ProductList :products="filteredProducts" />
     <FooterCard />
-    <router-link class="floating-action action" style="padding: 10px" to="/basket"
-      ><span class="material-icons" style="padding-right: 5px">shopping_basket</span>View Basket ({{
-        totalProducts
-      }})</router-link
-    >
+    <UserAction :actions="[basketButton]"/>
   </main>
 </template>
-
-<style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>

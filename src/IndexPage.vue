@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import TextCard, { type ActionItem } from './components/TextCard.vue'
+import TextCard from './components/TextCard.vue'
 import ListCard, { type ListCardItem } from './components/ListCard.vue'
 import ImageCard, { type ImageItem } from './components/ImageCard.vue'
 import FrameCard from './components/FrameCard.vue'
 import FooterCard from './components/FooterCard.vue'
 import CookiePopup from './components/CookiePopup.vue'
 import TopHeader from './components/TopHeader.vue'
+import type { ActionItem } from './components/UserAction.vue'
+import UserAction from './components/UserAction.vue'
 
 let deferredPrompt: BeforeInstallPromptEvent | null
 
@@ -64,6 +66,7 @@ const welcomeLinks: ListCardItem[] = [
       type: 'link',
       URL: isAvaliable() ? 'tel:01519331000' : undefined,
       text: '0151 933 1000',
+      style: "link",
     },
     text: `Call Us - ${isAvaliable() ? 'Avalilable Now' : 'Unavaliable'}`,
   },
@@ -72,6 +75,7 @@ const welcomeLinks: ListCardItem[] = [
       type: 'link',
       URL: 'mailto:orders@richmondpapersupply.co.uk',
       text: 'orders@richmondpapersupply.co.uk',
+      style: "link",
     },
     text: 'Email Us',
   },
@@ -113,12 +117,23 @@ const installButton: ActionItem = {
       })
     }
   },
+  style: "button",
   icon: 'system_update',
 }
 const shopButton: ActionItem = {
   type: 'link',
   text: 'shop',
   URL: '/shop',
+  icon: 'shopping_basket',
+  style: "button",
+}
+
+const floatingButton: ActionItem = {
+  type: 'link',
+  text: `Call Now${isAvaliable() ? ' - Avaliable' : ' - Unavaliable'}`,
+  URL: `${isAvaliable() ? 'tel:01519331000' : undefined}`,
+  icon: 'phone',
+  style: "floating",
 }
 </script>
 
@@ -137,40 +152,7 @@ const shopButton: ActionItem = {
     <ImageCard :sources="productImages" title="Our Products" />
     <FrameCard title="Find Us" :source="map" />
     <FooterCard />
-    <a :href="isAvaliable() ? 'tel:01519331000' : undefined" class="action floating-action"
-      ><span class="material-icons" style="padding-right: 5px">phone</span>Call Now{{
-        isAvaliable() ? ' - Avaliable' : ' - Unavaliable'
-      }}</a
-    >
+    <UserAction :actions="[floatingButton]" />
   </main>
   <CookiePopup />
 </template>
-
-<style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>

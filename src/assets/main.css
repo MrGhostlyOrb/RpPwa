@@ -78,18 +78,25 @@ header {
 
 .action {
   display: flex;
-  padding: 20px 20px;
   height: 40px;
-  border-radius: 16px;
-  text-transform: uppercase;
-  background-color: var(--button-background);
-  color: var(--button-text-colour);
   text-align: center;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-weight: bold;
   border: none;
+}
+
+.link {
+  color: #5f9ea0;
+}
+
+.button {
+  text-transform: uppercase;
+  background-color: var(--button-background);
+  color: var(--button-text-colour);
+  padding: 20px 20px;
+  border-radius: 16px;
 }
 
 .action-container {
@@ -119,7 +126,12 @@ header {
   gap: 16px;
 }
 
-.floating-action {
+.floating {
+  text-transform: uppercase;
+  background-color: var(--button-background);
+  color: var(--button-text-colour);
+  padding: 20px 20px;
+  border-radius: 16px;
   position: fixed;
   bottom: 50px;
   right: 50px;
@@ -148,7 +160,6 @@ header {
 
 .modal::backdrop {
   background-color: rgba(0, 0, 0, 0.5);
-  /* semi-transparent black */
 }
 
 .right {

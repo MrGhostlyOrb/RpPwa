@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useShopStoreWithSessionSync } from '../stores/shopStore'
 import type { ImageItem } from './ImageCard.vue'
+import type { ActionItem } from './UserAction.vue'
+import UserAction from './UserAction.vue'
 
 export type Product = {
   name: string
@@ -11,11 +13,18 @@ export type Product = {
   quantity: number
 }
 
-defineProps<{
+const props = defineProps<{
   product: Product
 }>()
 
 const shopStore = useShopStoreWithSessionSync()
+
+const addToBasketButton:ActionItem = {
+  type: "button",
+  text: "Add to basket",
+  function: ()=>{shopStore.addToCart(props.product)},
+  style: "button",
+}
 </script>
 
 <template>
@@ -24,8 +33,6 @@ const shopStore = useShopStoreWithSessionSync()
     <h1>{{ product.name }}</h1>
     <p v-html="product.description"></p>
     <b>£{{ product.price }} excluding VAT</b>
-    <div class="action-container">
-      <button class="action" @click="shopStore.addToCart(product)">Add to basket</button>
-    </div>
+    <UserAction :actions="[addToBasketButton]"/>
   </div>
 </template>
