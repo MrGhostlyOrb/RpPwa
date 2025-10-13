@@ -1,0 +1,6 @@
+# robots.txt for richmondpapersupply.co.uk
+
+User-agent: *
+Disallow:
+
+Sitemap: https://richmondpapersupply.co.uk/sitemap.xml
