@@ -11,7 +11,7 @@ defineProps<{
 
 <template>
   <div class="text-card">
-    <CardTitle v-if="title" :text="title"/>
+    <CardTitle v-if="title" :text="title" :has-bottom-margin="!!body"/>
     <p v-html="body"></p>
     <UserAction :actions="actions" :action-location="actionLocation" :hasTopMargin="!!(title || body)"/>
   </div>

@@ -6,14 +6,14 @@ export type ImageItem = {
   alternativeText: string;
 }
 defineProps<{
-  sources: ImageItem[]
-  title?: string
+  sources: ImageItem[];
+  title?: string;
 }>()
 </script>
 
 <template>
   <div class="image-card">
-    <CardTitle v-if="title" :text="title"/>
+    <CardTitle v-if="title" :text="title" :has-bottom-margin="true"/>
     <div class="image-container">
       <div class="image-container" v-for="(item, index) in sources" :key="index">
         <img :alt="item.alternativeText" class="image-item" :src="item.source" />

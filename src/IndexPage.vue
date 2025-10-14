@@ -62,21 +62,21 @@ const isAvaliable = () => {
 }
 const welcomeLinks: ListCardItem[] = [
   {
-    action: {
+    actions: [{
       type: 'link',
       URL: isAvaliable() ? 'tel:01519331000' : undefined,
       text: '0151 933 1000',
       style: "link",
-    },
+    }],
     text: `Call Us - ${isAvaliable() ? 'Avalilable Now' : 'Unavaliable'}`,
   },
   {
-    action: {
+    actions: [{
       type: 'link',
       URL: 'mailto:orders@richmondpapersupply.co.uk',
       text: 'orders@richmondpapersupply.co.uk',
       style: "link",
-    },
+    }],
     text: 'Email Us',
   },
 ]

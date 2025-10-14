@@ -9,7 +9,7 @@ defineProps<{
 
 <template>
   <div class="text-card">
-    <CardTitle v-if="title" :text="title"/>
+    <CardTitle v-if="title" :text="title" :has-bottom-margin="true"/>
     <iframe
       class="frame"
       :title="title"

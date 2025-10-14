@@ -17,7 +17,7 @@ const products = computed<ListCardItem[]>(() => {
   if (shopStore.cart.length > 0) {
     items.push({
       text: `Total: £${total.toFixed(2)} excluding VAT`,
-      action: checkoutButton,
+      actions: [checkoutButton, clearBasketButton],
     })
   }
   return items
@@ -40,15 +40,22 @@ const clearBasketButton: ActionItem = {
   icon: "delete",
   style: "button",
 }
+
+const returnToShopButton: ActionItem = {
+  type: 'router-link',
+  text: 'return to shop',
+  URL: '/',
+  style: "button",
+}
+
+const title = "Basket"
 </script>
 
 <template>
   <TopHeader />
   <br />
   <main>
-    <TextCard title="Basket" />
-    <ListCard v-if="shopStore.cart.length > 0" :list-card-items="products" />
-    <TextCard v-if="shopStore.cart.length === 0" body="Empty basket" />
-    <TextCard v-if="shopStore.cart.length > 0" :actions="[clearBasketButton]" />
+    <ListCard v-if="shopStore.cart.length > 0" :list-card-items="products" :title="title"/>
+    <TextCard v-if="shopStore.cart.length === 0" body="Empty basket" :actions="[returnToShopButton]" :title="title"/>
   </main>
 </template>

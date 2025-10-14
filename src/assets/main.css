@@ -6,8 +6,9 @@
   --card-padding: 16px;
   --card-radius: 10px;
   --button-background: purple;
-  --button-text-colour: #EEE;
-  --heading-text-colour: white;
+  --button-text-colour: #eee;
+  --heading-text-colour: #444;
+  --title-text-colour: white;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -16,7 +17,8 @@
     --text-card-text-colour: #EEE;
     --button-background: purple;
     --button-text-colour: #EEE;
-    --heading-text-colour: white;
+    --heading-text-colour: #EEE;
+    --title-text-colour: white;
   }
 }
 
@@ -116,6 +118,10 @@ header {
   margin-top: 16px;
 }
 
+.bottom-margin{
+  margin-bottom: 5px
+}
+
 .list-flex {
   display: flex;
   flex-direction: column;
@@ -192,7 +198,11 @@ header {
 .heading-2 {
   color: var(--heading-text-colour);
   font-size: 1.5rem;
-  margin-bottom: 5px;
+}
+
+.heading-title {
+  color: var(--title-text-colour);
+  font-size: 1.5rem;
 }
 
 .title {
