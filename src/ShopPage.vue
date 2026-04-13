@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import FooterCard from './components/FooterCard.vue'
-import type { Product } from './components/ProductCard.vue'
 import ProductList from './components/ProductList.vue'
 import TopHeader from './components/TopHeader.vue'
 import { useShopStore } from './stores/shopStore'
 import UserAction, { type ActionItem } from './components/UserAction.vue'
+import type { Product } from './types/Product'
 
 const env = window.__ENV__ || {}
 
@@ -23,7 +23,11 @@ const initialProducts: Product[] = [
   {
     name: 'oil',
     description: 'oil',
-    image: { source: `${env.CDN_URL}/product-images?product=oil`, alternativeText: 'oil' },
+    image: {
+      source: `${env.CDN_URL}/product-images?product=oil`, alternativeText: 'oil',
+      text: '',
+      link: ''
+    },
     price: NaN,
     id: '1',
     quantity: 1,
@@ -31,7 +35,11 @@ const initialProducts: Product[] = [
   {
     name: 'coke',
     description: 'coke',
-    image: { source: `${env.CDN_URL}/product-images?product=coke`, alternativeText: 'coke' },
+    image: {
+      source: `${env.CDN_URL}/product-images?product=coke`, alternativeText: 'coke',
+      text: '',
+      link: ''
+    },
     price: NaN,
     id: '12',
     quantity: 1,
@@ -42,6 +50,8 @@ const initialProducts: Product[] = [
     image: {
       source: `${env.CDN_URL}/product-images?product=blue_roll`,
       alternativeText: 'blue_roll',
+      text: '',
+      link: ''
     },
     price: NaN,
     id: '123',
@@ -50,7 +60,11 @@ const initialProducts: Product[] = [
   {
     name: 'boxes',
     description: 'boxes',
-    image: { source: `${env.CDN_URL}/product-images?product=boxes`, alternativeText: 'boxes' },
+    image: {
+      source: `${env.CDN_URL}/product-images?product=boxes`, alternativeText: 'boxes',
+      text: '',
+      link: ''
+    },
     price: NaN,
     id: '1234',
     quantity: 1,
@@ -74,7 +88,7 @@ const filterProducts = (e: Event) => {
 
 const basketButton = computed<ActionItem>(() => ({
   type: "router-link",
-  icon: "shopping_basket",
+  icon: ref("shopping_basket"),
   style: "floating",
   URL: "/basket",
   text: `View Basket (${totalProducts.value})`,
@@ -90,6 +104,6 @@ const basketButton = computed<ActionItem>(() => ({
     </form>
     <ProductList :products="filteredProducts" />
     <FooterCard />
-    <UserAction :actions="[basketButton]"/>
+    <UserAction actionLocation="center" :actions="[basketButton]"/>
   </main>
 </template>

@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import TextCard from './components/TextCard.vue'
-import ListCard, { type ListCardItem } from './components/ListCard.vue'
-import ImageCard, { type ImageItem } from './components/ImageCard.vue'
-import FrameCard from './components/FrameCard.vue'
 import FooterCard from './components/FooterCard.vue'
 import CookiePopup from './components/CookiePopup.vue'
 import TopHeader from './components/TopHeader.vue'
-import type { ActionItem } from './components/UserAction.vue'
-import UserAction from './components/UserAction.vue'
+import type { ActionItem, ButtonItem } from './components/UserAction.vue'
+import TopNavigation from './components/TopNavigation.vue'
+import ProductCategories, { type ProductCategory } from './components/ProductCategories.vue'
+import HeroCarousel from './components/HeroCarousel.vue'
+import InformationAccordion from './components/InformationAccordion.vue'
+import ImageRack from './components/ImageRack.vue'
+import ProductList from './components/ProductList.vue'
+import { useShopStore } from './stores/shopStore'
+import type { Product } from './types/Product'
 
 let deferredPrompt: BeforeInstallPromptEvent | null
 
@@ -20,6 +24,7 @@ onMounted(() => {
     event.preventDefault()
     deferredPrompt = event
   })
+  deferredPrompt?.prompt()
 })
 
 interface BeforeInstallPromptEvent extends Event {
@@ -46,113 +51,179 @@ declare global {
   }
 }
 
-const isAvaliable = () => {
-  const date = new Date()
-  const hours = date.getHours()
-  const day = date.getDay()
-  // Monday - Thursday
-  if (hours > 8 && hours < 18 && day !== 0 && day !== 6 && day !== 5) {
-    return true
-  }
-  // Friday
-  else if (hours > 8 && hours < 17 && day === 5) {
-    return true
-  }
-  return false
+const contactUsButton: ActionItem = {
+  type: 'link',
+  text: `Contact Us`,
+  URL: `/contact`,
+  icon: ref('phone'),
+  style: "button",
 }
-const welcomeLinks: ListCardItem[] = [
-  {
-    actions: [{
-      type: 'link',
-      URL: isAvaliable() ? 'tel:01519331000' : undefined,
-      text: '0151 933 1000',
-      style: "link",
-    }],
-    text: `Call Us - ${isAvaliable() ? 'Avalilable Now' : 'Unavaliable'}`,
-  },
-  {
-    actions: [{
-      type: 'link',
-      URL: 'mailto:orders@richmondpapersupply.co.uk',
-      text: 'orders@richmondpapersupply.co.uk',
-      style: "link",
-    }],
-    text: 'Email Us',
-  },
-]
-const cokeBanner: ImageItem = {
-  source: `${env.CDN_URL}/coke_promotion_banner.webp`,
-  alternativeText: 'Coke promotional banner',
-}
-const productImages: ImageItem[] = [
-  {
-    source: `${env.CDN_URL}/product-images?product=coke`,
-    alternativeText: 'Coke cans',
-  },
-  {
-    source: `${env.CDN_URL}/product-images?product=blue_roll`,
-    alternativeText: 'blue roll',
-  },
-  {
-    source: `${env.CDN_URL}/product-images?product=boxes`,
-    alternativeText: 'takeaway boxes',
-  },
-  {
-    source: `${env.CDN_URL}/product-images?product=oil`,
-    alternativeText: 'oil',
-  },
-]
-const map = new URL(
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2376.780816780743!2d-2.9959086840036453!3d53.43662717564587!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487b215686769ab7%3A0xca6da70eae71011b!2sRichmond%20Paper%20Supply%20Co%20(Liverpool)%20Ltd!5e0!3m2!1sen!2suk!4v1592943978749!5m2!1sen!2suk',
-)
 
-const installButton: ActionItem = {
+const productCategories: ProductCategory[] = [
+  { name: "Bags & Carriers", image: new URL(`${window.location.origin}/static/images/bags.webp`), location: new URL(`${env.CDN_URL}/product-images?product=oil`) },
+  { name: "Boxes & Containers", image: new URL(`${window.location.origin}/static/images/boxes.webp`), location: new URL(`${env.CDN_URL}/product-images?product=oil`) },
+  { name: "Cups, Lids, Glasses & Straws", image: new URL(`${window.location.origin}/static/images/drinks.webp`), location: new URL(`${env.CDN_URL}/product-images?product=oil`) },
+  { name: "Cutlery, Plates, Bowls & Napkins", image: new URL(`${window.location.origin}/static/images/cutlery.webp`), location: new URL(`${env.CDN_URL}/product-images?product=oil`) },
+  { name: "Food Wrap", image: new URL(`${window.location.origin}/static/images/wraps.webp`), location: new URL(`${env.CDN_URL}/product-images?product=oil`) },
+  { name: "Catering Disposables", image: new URL(`${window.location.origin}/static/images/blue.webp`), location: new URL(`${env.CDN_URL}/product-images?product=oil`) },
+  { name: "Food & Soft Drinks", image: new URL(`${window.location.origin}/static/images/food.webp`), location: new URL(`${env.CDN_URL}/product-images?product=oil`) },
+  { name: "Seasonal & End of Line", image: new URL(`${window.location.origin}/static/images/xmas.webp`), location: new URL(`${env.CDN_URL}/product-images?product=oil`) }
+]
+
+const arrow1: ButtonItem = {
   type: 'button',
-  text: 'install',
-  function: () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt()
-      deferredPrompt.userChoice.then(() => {
-        deferredPrompt = null
-      })
-    }
-  },
-  style: "button",
-  icon: 'system_update',
+  function: () => { },
+  text: '',
+  icon: ref('keyboard_arrow_down'),
+  style: 'none',
 }
-const shopButton: ActionItem = {
-  type: 'link',
-  text: 'shop',
-  URL: '/shop',
-  icon: 'shopping_basket',
-  style: "button",
+const arrow2: ButtonItem = {
+  type: 'button',
+  function: () => { },
+  text: '',
+  icon: ref('keyboard_arrow_down'),
+  style: 'none',
+}
+const arrow3: ButtonItem = {
+  type: 'button',
+  function: () => { },
+  text: '',
+  icon: ref('keyboard_arrow_down'),
+  style: 'none',
+}
+const arrow4: ButtonItem = {
+  type: 'button',
+  function: () => { },
+  text: '',
+  icon: ref('keyboard_arrow_down'),
+  style: 'none',
 }
 
-const floatingButton: ActionItem = {
-  type: 'link',
-  text: `Call Now${isAvaliable() ? ' - Avaliable' : ' - Unavaliable'}`,
-  URL: `${isAvaliable() ? 'tel:01519331000' : undefined}`,
-  icon: 'phone',
-  style: "floating",
-}
+const accordions = [
+  {
+    title: 'Established in 1936',
+    text: 'Established in 1936 we are a family-owned and operated business focused on delivering great customer service and a comprehensive range of competitively priced of products that also meet the need for sustainable, reliable, and user-friendly packaging.',
+    open: ref(false),
+    action: arrow1
+  },
+  {
+    title: 'Modern Day Richmond',
+    text: 'Today, we are proud to supply a broad range of customers including takeaways, restaurants, bars, fish and chip shops, pizza and burger bars, events and catering businesses, ice cream and dessert stores, coffee bars, tea shops, sandwich bars, delis, dark kitchens, private and public organisations.',
+    open: ref(false),
+    action: arrow2
+  },
+  {
+    title: 'All Your Packaging Needs',
+    text: 'Our comprehensive range offer contains all your takeaway packaging essentials, from plastic glasses and lids to paper bags and carriers, compostable coffee cups and paper straws. You can select from a broad range of takeaway packaging for hot and cold foods including paper boxes for food like pizza or burgers, plastic and foil containers, poke bowls, noodle boxes, trays, and much more! <br>Our lines are available in different size options, colours, and print. We also offer customised food packaging. Whether you are looking for branded coffee cups, bespoke burger wraps, printed brown bags, or any other custom branded packaging, we are happy to help.',
+    open: ref(false),
+    action: arrow3
+  },
+  {
+    title: 'Sustainable & Eco Friendly Packaging',
+    text: 'Richmond Paper Supply is also a trusted eco friendly food packaging supplier. We offer the most sustainable and eco friendly food packaging available, from bagasse-based biodegradable packaging to paper, cardboard and wood-based disposables.',
+    open: ref(false),
+    action: arrow4
+  }
+]
+
+const shopStore = useShopStore()
+const initialProducts: Product[] = [
+  {
+    name: 'oil',
+    description: 'oil',
+    image: {
+      source: `${env.CDN_URL}/product-images?product=oil`, alternativeText: 'oil',
+      text: '',
+      link: ''
+    },
+    price: NaN,
+    id: '1',
+    quantity: 1,
+  },
+  {
+    name: 'coke',
+    description: 'coke',
+    image: {
+      source: `${env.CDN_URL}/product-images?product=coke`, alternativeText: 'coke',
+      text: '',
+      link: ''
+    },
+    price: NaN,
+    id: '12',
+    quantity: 1,
+  },
+  {
+    name: 'blue roll',
+    description: 'blue roll',
+    image: {
+      source: `${env.CDN_URL}/product-images?product=blue_roll`,
+      alternativeText: 'blue_roll',
+      text: '',
+      link: ''
+    },
+    price: NaN,
+    id: '123',
+    quantity: 1,
+  },
+  {
+    name: 'boxes',
+    description: 'boxes',
+    image: {
+      source: `${env.CDN_URL}/product-images?product=boxes`, alternativeText: 'boxes',
+      text: '',
+      link: ''
+    },
+    price: NaN,
+    id: '1234',
+    quantity: 1,
+  },
+]
+
+shopStore.setProducts(initialProducts)
 </script>
 
 <template>
   <TopHeader />
+  <TopNavigation />
   <br />
   <main>
-    <TextCard
-      title="Welcome to Richmond Paper Supply"
-      body="Founded 1936, supplying all your packaging
-								needs."
-      :actions="[installButton, shopButton]"
+    <ProductCategories :categories="productCategories" />
+    <HeroCarousel :images="['x.png']" />
+    <h2>All About Richmond Paper Supply.</h2>
+    <InformationAccordion :accordions="accordions" />
+    <TextCard actionLocation="center" :title="'Be Inspired - Shop by Sector'" class="purple-background center"/>
+    <ImageRack :sources="[
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Burger & Pizza Bars', link: '/'}, 
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Cafes & Dessert Shops', link: '/'},
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaways & Resturants', link: '/'},
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Fish & Chip Shops', link: '/'}
+      ]"/>  
+    <TextCard actionLocation="center" :title="'Shop Best-Selling Eco-Friendly Packaging'" class="green-background center"/>
+    <ProductList :products="shopStore.products"/>
+    <TextCard actionLocation="center" :title="'Shop by Category'" class="green-background center"/>
+    <ImageRack :sources="[
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Catering Disposables', link: '/'}, 
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Food & Soft Drinks', link: '/'},
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Food Wrap', link: '/'},
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Platters Cutlery Plates Bowls & Napkins', link: '/'},
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Seasonal & Offers', link: '/'},
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Bags & Carriers', link: '/'},
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Boxes & Containers', link: '/'},
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Cups Lids Glasses & Straws', link: '/'},
+      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Trays', link: '/'}
+      ]"/>  
+    <TextCard actionLocation="left" 
+      :title="'Why Choose Richmond Paper Supply?'" 
+      :body="'Our catering disposables range includes all your essential non-food items from serviettes, cutlery, plates and bowls to food-grade gloves, cater wrap, and centre feed rolls. We also supply soft drinks, fat, oil, sauces, and other food products in high demand in outlets such as fish and chip shops, burger bars, cafes, and catered events.<br><br>We are always available to help you select the most suitable and cost-effective products for your business, offering advice and recommendations based on our extensive experience working with the takeaway and catering market, so please do get in touch to explore how we can help you.'"
+      :actions="[contactUsButton]"
     />
-    <ListCard :listCardItems="welcomeLinks" />
-    <ImageCard :sources="[cokeBanner]" />
-    <ImageCard :sources="productImages" title="Our Products" />
-    <FrameCard title="Find Us" :source="map" />
-    <FooterCard />
-    <UserAction :actions="[floatingButton]" />
+    <TextCard actionLocation="center"
+      :title="'Just Some of Our Suppliers'" 
+    />
+    <TextCard actionLocation="center"
+      :title="'Hear from our happy clients'" 
+    />
+    <FooterCard/>
   </main>
   <CookiePopup />
 </template>

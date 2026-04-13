@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia'
-import type { Product } from '../components/ProductCard.vue'
-import { watch } from 'vue'
+import type { Product } from '../types/Product'
 
 export const useShopStore = defineStore('shop', {
   state: () => ({
@@ -27,6 +26,7 @@ export const useShopStore = defineStore('shop', {
       if (saved) {
         try {
           this.cart = JSON.parse(saved)
+          console.log('Loaded cart:', this.cart)
         } catch {
           this.cart = []
         }
@@ -41,17 +41,3 @@ export const useShopStore = defineStore('shop', {
     },
   },
 })
-
-export function useShopStoreWithSessionSync() {
-  const store = useShopStore()
-  store.loadCartFromSession()
-  watch(
-    () => store.cart,
-    () => {
-      store.saveCartToSession()
-    },
-    { deep: true },
-  )
-
-  return store
-}

@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import ListCard, { type ListCardItem } from './components/ListCard.vue'
 import TextCard from './components/TextCard.vue'
 import TopHeader from './components/TopHeader.vue'
-import { useShopStoreWithSessionSync } from './stores/shopStore'
 import type { ActionItem } from './components/UserAction.vue'
+import { useShopStore } from './stores/shopStore'
 
-const shopStore = useShopStoreWithSessionSync()
+const shopStore = useShopStore()
 
-const products = computed<ListCardItem[]>(() => {
+const products = computed(() => {
   const items: ListCardItem[] = shopStore.cart.map((product) => ({
     text: `${product.name} £${product.price} × ${product.quantity}`,
   }))
@@ -27,7 +27,7 @@ const checkoutButton: ActionItem = {
   text: 'checkout',
   URL: '/checkout',
   type: 'router-link',
-  icon: 'shopping_cart_checkout',
+  icon: ref('shopping_cart_checkout'),
   style: "button",
 }
 
@@ -37,7 +37,7 @@ const clearBasketButton: ActionItem = {
   function: () => {
     shopStore.clearCart()
   },
-  icon: "delete",
+  icon: ref("delete"),
   style: "button",
 }
 
@@ -55,7 +55,7 @@ const title = "Basket"
   <TopHeader />
   <br />
   <main>
-    <ListCard v-if="shopStore.cart.length > 0" :list-card-items="products" :title="title"/>
-    <TextCard v-if="shopStore.cart.length === 0" body="Empty basket" :actions="[returnToShopButton]" :title="title"/>
+    <ListCard actionLocation="center" v-if="shopStore.cart.length > 0" :list-card-items="products" :title="title"/>
+    <TextCard actionLocation="center" v-if="shopStore.cart.length === 0" body="Empty basket" :actions="[returnToShopButton]" :title="title"/>
   </main>
 </template>

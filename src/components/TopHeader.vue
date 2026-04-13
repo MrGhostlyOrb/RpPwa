@@ -1,17 +1,55 @@
 <script setup lang="ts">
+import { useShopStore } from '../stores/shopStore';
 
-const env = window.__ENV__ || {}
+// const env = window.__ENV__ || {}
+
+const shopStore = useShopStore()
+console.log('STORE:', shopStore)
 </script>
 
 <template>
-  <header style="min-height: 60px">
-    <section
-      onclick="location.href='/'"
-      class="title"
-    >
-      <span class="material-icons heading-title"> attach_file </span>
-      <a href="/"><h1 class="heading-title">Richmond Paper Supply</h1></a>
-    </section>
-  </header>
-  <p v-if="env.ENVIRONMENT !== 'production'" style="background-color: yellow; color: black; text-align: center; font-weight: bold;">THIS IS A TESTING WEBSITE AND IS NOT INTENDED FOR PUBLIC USE - ORDERS WILL NOT BE FULFILLED</p>
+    <div class="header-area-links">
+        <p>
+            <a href="tel:01519331000">0151 933 1000</a>
+            |
+            <a href="mailto:orders@richmondpapersupply.co.uk">orders@richmondpapersupply.co.uk</a>
+        </p>
+        <div class="search-container">
+            <input type="text" placeholder="Search for products..." id="search" name="search" class="search-input" />
+            <button class="search-button">
+                <svg style="height: 100%; width: 100%;" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512"
+                    enable-background="new 0 0 512 512" xml:space="preserve">
+                    <path d="M460.355,421.59L353.844,315.078c20.041-27.553,31.885-61.437,31.885-98.037
+C385.729,124.934,310.793,50,218.686,50C126.58,50,51.645,124.934,51.645,217.041c0,92.106,74.936,167.041,167.041,167.041
+c34.912,0,67.352-10.773,94.184-29.158L419.945,462L460.355,421.59z M100.631,217.041c0-65.096,52.959-118.056,118.055-118.056
+c65.098,0,118.057,52.959,118.057,118.056c0,65.096-52.959,118.056-118.057,118.056C153.59,335.097,100.631,282.137,100.631,217.041
+z"></path>
+                </svg>
+            </button>
+        </div>
+        <div style="display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 20px">
+            <a href="https://facebook.com">
+                <svg aria-hidden="true" width="25px" height="25px" style="fill: white;" viewBox="0 0 512 512"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z">
+                    </path>
+                </svg>
+            </a>
+            <a href="https://instagram.com">
+                <svg aria-hidden="true" width="25px" height="25px" style="fill: white;" viewBox="0 0 512 512"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z">
+                    </path>
+                </svg>
+            </a>
+        </div>
+        <div class="account-area-links">
+            <a href="/my-account">Account</a> | <a href="/my-account/orders">My Orders</a> | <a
+                href="/my-account/wishlist">Wish List</a> |
+            <a href="/my-account/orders">Reorder</a>
+        </div>
+    </div>
 </template>
