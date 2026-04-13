@@ -145,6 +145,28 @@ func main() {
 		}
 	})
 
+	http.HandleFunc("/about-us", func(w http.ResponseWriter, r *http.Request) {
+		tmpl, err := template.ParseFiles("./dist/src/pages/about-us.html")
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+
+		data := struct {
+			CDNURL      string
+			ENVIRONMENT string
+		}{
+			CDNURL:      cdnURL,
+			ENVIRONMENT: environment,
+		}
+
+		err = tmpl.Execute(w, data)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+	})
+
 	http.HandleFunc("/order", func(w http.ResponseWriter, r *http.Request) {
 		body, err := io.ReadAll(r.Body)
 		if err != nil {

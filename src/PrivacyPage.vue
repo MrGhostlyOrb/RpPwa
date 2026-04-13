@@ -9,7 +9,7 @@ import TopHeader from './components/TopHeader.vue'
   <TopHeader />
   <br />
   <main>
-    <TextCard title="Privacy" :body="privacyHTML" />
+    <TextCard action-location="center" title="Privacy" :body="privacyHTML" />
     <FooterCard />
   </main>
 </template>

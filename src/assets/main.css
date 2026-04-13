@@ -89,8 +89,16 @@ header {
   background-color: #800080;
 }
 
+.purple-text {
+  color: #800080;
+}
+
 .green-background {
   background-color: #78a831;
+}
+
+.green-text {
+  color: #78a831;
 }
 
 .list-card {

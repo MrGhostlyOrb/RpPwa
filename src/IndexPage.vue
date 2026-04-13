@@ -4,7 +4,7 @@ import TextCard from './components/TextCard.vue'
 import FooterCard from './components/FooterCard.vue'
 import CookiePopup from './components/CookiePopup.vue'
 import TopHeader from './components/TopHeader.vue'
-import type { ActionItem, ButtonItem } from './components/UserAction.vue'
+import type { ActionItem, ButtonItem, LinkItem } from './components/UserAction.vue'
 import TopNavigation from './components/TopNavigation.vue'
 import ProductCategories, { type ProductCategory } from './components/ProductCategories.vue'
 import HeroCarousel from './components/HeroCarousel.vue'
@@ -180,6 +180,14 @@ const initialProducts: Product[] = [
 ]
 
 shopStore.setProducts(initialProducts)
+
+const deliveryButton: LinkItem = {
+    type: "link",
+    URL: "/general-ordering-delivery-conditions",
+    text: "Order by 12 midday for next day delivery*",
+    icon: ref("local_shipping"),
+    style: "button"
+}
 </script>
 
 <template>
@@ -188,7 +196,13 @@ shopStore.setProducts(initialProducts)
   <br />
   <main>
     <ProductCategories :categories="productCategories" />
-    <HeroCarousel :images="['x.png']" />
+    <HeroCarousel 
+      :images="['x.png']" 
+      title="'Welcome to <br><span class='purple-text' style='font-weight: bold;'>Richmond Paper Supply</span>.'" 
+      subTitle="Where you can find all your Takeaway Packaging and Catering Disposables." 
+      body="Richmond Paper Supply Company, is a leading supplier of takeaway packaging and catering disposables based in Liverpool, supplying all the North West, North Wales, and UK."
+      :action="deliveryButton"
+      />
     <h2>All About Richmond Paper Supply.</h2>
     <InformationAccordion :accordions="accordions" />
     <TextCard actionLocation="center" :title="'Be Inspired - Shop by Sector'" class="purple-background center"/>

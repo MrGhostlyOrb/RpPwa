@@ -34,7 +34,7 @@ const shoppingBagAction: ButtonItem = {
         <li class="navigation-item"><a href="/samples">Samples</a></li>
         <li class="navigation-item"><a href="/contact-us">Contact</a></li>
         <li class="navigation-item"><a href="/category/news">News</a></li>
-        <li class="navigation-item"><UserAction :actions="[shoppingBagAction]"/></li>
+        <li class="navigation-item"><UserAction action-location="center" :actions="[shoppingBagAction]"/></li>
       </ul>
     </nav>
   </header>
