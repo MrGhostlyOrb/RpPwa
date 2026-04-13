@@ -71,7 +71,6 @@ func main() {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-
 		data := struct {
 			CDNURL      string
 			ENVIRONMENT string
@@ -79,7 +78,6 @@ func main() {
 			CDNURL:      cdnURL,
 			ENVIRONMENT: environment,
 		}
-
 		err = tmpl.Execute(w, data)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -93,7 +91,6 @@ func main() {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-
 		err = tmpl.Execute(w, nil)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -107,7 +104,6 @@ func main() {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-
 		data := struct {
 			CDNURL      string
 			ENVIRONMENT string
@@ -115,7 +111,6 @@ func main() {
 			CDNURL:      cdnURL,
 			ENVIRONMENT: environment,
 		}
-
 		err = tmpl.Execute(w, data)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -129,7 +124,6 @@ func main() {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-
 		data := struct {
 			CDNURL      string
 			ENVIRONMENT string
@@ -137,7 +131,6 @@ func main() {
 			CDNURL:      cdnURL,
 			ENVIRONMENT: environment,
 		}
-
 		err = tmpl.Execute(w, data)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -151,7 +144,6 @@ func main() {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-
 		data := struct {
 			CDNURL      string
 			ENVIRONMENT string
@@ -159,7 +151,26 @@ func main() {
 			CDNURL:      cdnURL,
 			ENVIRONMENT: environment,
 		}
+		err = tmpl.Execute(w, data)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+	})
 
+	http.HandleFunc("/sustainability", func(w http.ResponseWriter, r *http.Request) {
+		tmpl, err := template.ParseFiles("./dist/src/pages/sustainability.html")
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		data := struct {
+			CDNURL      string
+			ENVIRONMENT string
+		}{
+			CDNURL:      cdnURL,
+			ENVIRONMENT: environment,
+		}
 		err = tmpl.Execute(w, data)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -173,12 +184,9 @@ func main() {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-
 		fmt.Println(string(body))
 	})
-
 	handler := gzipMiddleware(http.DefaultServeMux)
-
 	log.Printf("Starting server on http://%s:%s\n", address, port)
 	err := http.ListenAndServe(address+":"+port, handler)
 	if err != nil {
