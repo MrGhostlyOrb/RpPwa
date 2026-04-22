@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import TextCard from './components/TextCard.vue'
-import privacyHTML from '../public/privacy-policy.html?raw'
+import privacyHTML from './assets/privacy-policy.html?raw'
 import FooterCard from './components/FooterCard.vue'
 import TopHeader from './components/TopHeader.vue'
 </script>

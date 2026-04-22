@@ -13,6 +13,7 @@ import ImageRack from './components/ImageRack.vue'
 import ProductList from './components/ProductList.vue'
 import { useShopStore } from './stores/shopStore'
 import type { Product } from './types/Product'
+import VarCard from './components/VarCard.vue'
 
 let deferredPrompt: BeforeInstallPromptEvent | null
 
@@ -201,7 +202,7 @@ const deliveryButton: LinkItem = {
       title="'Welcome to <br><span class='purple-text' style='font-weight: bold;'>Richmond Paper Supply</span>.'" 
       subTitle="Where you can find all your Takeaway Packaging and Catering Disposables." 
       body="Richmond Paper Supply Company, is a leading supplier of takeaway packaging and catering disposables based in Liverpool, supplying all the North West, North Wales, and UK."
-      :action="deliveryButton"
+      :actions="[deliveryButton]"
       />
     <h2>All About Richmond Paper Supply.</h2>
     <InformationAccordion :accordions="accordions" />
@@ -215,17 +216,16 @@ const deliveryButton: LinkItem = {
     <TextCard actionLocation="center" :title="'Shop Best-Selling Eco-Friendly Packaging'" class="green-background center"/>
     <ProductList :products="shopStore.products"/>
     <TextCard actionLocation="center" :title="'Shop by Category'" class="green-background center"/>
-    <ImageRack :sources="[
-      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Catering Disposables', link: '/'}, 
-      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Food & Soft Drinks', link: '/'},
-      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Food Wrap', link: '/'},
-      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Platters Cutlery Plates Bowls & Napkins', link: '/'},
-      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Seasonal & Offers', link: '/'},
-      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Bags & Carriers', link: '/'},
-      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Boxes & Containers', link: '/'},
-      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Cups Lids Glasses & Straws', link: '/'},
-      {source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Trays', link: '/'}
-      ]"/>  
+    <div class="image-rack-grid">
+      <VarCard :imageCard="true" :padding="false" :rounded="true" :clickable="true" :image="{source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Catering Disposables', link: '/'}" :style="'box'"/>
+      <VarCard :imageCard="true" :padding="true" :rounded="true" :clickable="true" :image="{source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Food & Soft Drinks', link: '/'}"/>
+      <VarCard :imageCard="true" :padding="true" :rounded="true" :clickable="true" :image="{source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Food Wrap', link: '/'}"/>
+      <VarCard :imageCard="true" :padding="true" :rounded="true" :clickable="true" :image="{source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Platters Cutlery Plates Bowls & Napkins', link: '/'}"/>
+      <VarCard :imageCard="true" :padding="true" :rounded="true" :clickable="true" :image="{source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Seasonal & Offers', link: '/'}"/>
+      <VarCard :imageCard="true" :padding="true" :rounded="true" :clickable="true" :image="{source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Boxes & Containers', link: '/'}"/>
+      <VarCard :imageCard="true" :padding="true" :rounded="true" :clickable="true" :image="{source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Cups Lids Glasses & Straws', link: '/'}"/>
+      <VarCard :imageCard="true" :padding="true" :rounded="true" :clickable="true" :image="{source: '/static/images/burger.webp', alternativeText: 'burger', text: 'Takeaway Trays', link: '/'}"/> 
+    </div>
     <TextCard actionLocation="left" 
       :title="'Why Choose Richmond Paper Supply?'" 
       :body="'Our catering disposables range includes all your essential non-food items from serviettes, cutlery, plates and bowls to food-grade gloves, cater wrap, and centre feed rolls. We also supply soft drinks, fat, oil, sauces, and other food products in high demand in outlets such as fish and chip shops, burger bars, cafes, and catered events.<br><br>We are always available to help you select the most suitable and cost-effective products for your business, offering advice and recommendations based on our extensive experience working with the takeaway and catering market, so please do get in touch to explore how we can help you.'"
@@ -237,7 +237,7 @@ const deliveryButton: LinkItem = {
     <TextCard actionLocation="center"
       :title="'Hear from our happy clients'" 
     />
-    <FooterCard/>
   </main>
+  <FooterCard/>
   <CookiePopup />
 </template>

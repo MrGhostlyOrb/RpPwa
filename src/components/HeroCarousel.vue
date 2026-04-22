@@ -7,7 +7,7 @@ defineProps<{
   title : string;
   subTitle: string;
   body: string;
-  action: ActionItem;
+  actions: ActionItem[];
 }>()
 
 </script>
@@ -23,7 +23,7 @@ defineProps<{
             <p style="color: gray;" v-html="body"></p>
             <br>
             <br>
-            <UserAction action-location="left" :actions="[action]"/>
+            <UserAction action-location="left" :actions="actions"/>
         </div>
     </div>
 </template>

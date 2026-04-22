@@ -63,10 +63,30 @@ header {
   padding: var(--card-padding);
 }
 
+.card {
+  background-color: var(--text-card-background);
+  color: var(--text-card-text-colour);
+}
+
+.padding {
+    padding: var(--card-padding);
+}
+
+.rounded {
+  border-radius: var(--card-radius);
+}
+
 .text-box {
   background-color: var(--text-card-background);
   color: var(--text-card-text-colour);
   padding: var(--card-padding);
+}
+
+.box {
+  width: 100%;
+  background-color: var(--text-card-background);
+  color: var(--text-card-text-colour);
+  padding: 0;
 }
 
 .none {
@@ -131,14 +151,6 @@ header {
   padding: var(--card-padding);
 }
 
-.card{
-  border-radius: var(--card-radius);
-  background-color: var(--text-card-background);
-  color: var(--text-card-text-colour);
-  display: flex;
-  padding: 16px;
-}
-
 .image-rack {
   border-radius: var(--card-radius);
   background-color: var(--text-card-background);
@@ -156,6 +168,7 @@ header {
   grid-template-columns: repeat(5, 1fr); /* 3 columns */
   gap: 1rem;
   height: auto;
+  align-items: start;
 }
 
 .frame {
@@ -214,6 +227,7 @@ header {
 
 .image-rack-item {
   width: 100%;
+  height: 100%;
   border-radius: var(--card-radius);
   object-fit: cover;
 }

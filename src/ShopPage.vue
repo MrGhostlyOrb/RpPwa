@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import FooterCard from './components/FooterCard.vue'
-import ProductList from './components/ProductList.vue'
 import TopHeader from './components/TopHeader.vue'
 import { useShopStore } from './stores/shopStore'
 import UserAction, { type ActionItem } from './components/UserAction.vue'
-import type { Product } from './types/Product'
+import TopNavigation from './components/TopNavigation.vue'
+import TextCard from './components/TextCard.vue'
+import type { Category } from './types/Category'
+import CategoryList from './components/CategoryList.vue'
 
 const env = window.__ENV__ || {}
 
@@ -19,7 +21,7 @@ const totalProducts = computed(() => {
   return total
 })
 
-const initialProducts: Product[] = [
+const initialCategories: Category[] = [
   {
     name: 'oil',
     description: 'oil',
@@ -28,9 +30,6 @@ const initialProducts: Product[] = [
       text: '',
       link: ''
     },
-    price: NaN,
-    id: '1',
-    quantity: 1,
   },
   {
     name: 'coke',
@@ -40,9 +39,6 @@ const initialProducts: Product[] = [
       text: '',
       link: ''
     },
-    price: NaN,
-    id: '12',
-    quantity: 1,
   },
   {
     name: 'blue roll',
@@ -53,9 +49,6 @@ const initialProducts: Product[] = [
       text: '',
       link: ''
     },
-    price: NaN,
-    id: '123',
-    quantity: 1,
   },
   {
     name: 'boxes',
@@ -65,26 +58,26 @@ const initialProducts: Product[] = [
       text: '',
       link: ''
     },
-    price: NaN,
-    id: '1234',
-    quantity: 1,
   },
 ]
 
-shopStore.setProducts(initialProducts)
-
-const searchQuery = ref('')
-
-const filteredProducts = computed(() => {
-  if (!searchQuery.value) return shopStore.products
-  return shopStore.products.filter((p) =>
-    p.name.toLowerCase().includes(searchQuery.value.toLowerCase()),
-  )
+onMounted(()=>{
+  shopStore.setCategories(initialCategories)
 })
 
-const filterProducts = (e: Event) => {
-  e.preventDefault()
-}
+
+// const searchQuery = ref('')
+
+// const filteredProducts = computed(() => {
+//   if (!searchQuery.value) return shopStore.products
+//   return shopStore.products.filter((p) =>
+//     p.name.toLowerCase().includes(searchQuery.value.toLowerCase()),
+//   )
+// })
+
+// const filterProducts = (e: Event) => {
+//   e.preventDefault()
+// }
 
 const basketButton = computed<ActionItem>(() => ({
   type: "router-link",
@@ -97,12 +90,14 @@ const basketButton = computed<ActionItem>(() => ({
 
 <template>
   <TopHeader />
+  <TopNavigation />
+  <!-- <form @submit="filterProducts">
+      <input name="product-search" class="text-card" type="text" placeholder="Search products" v-model="searchQuery" />
+    </form> -->
   <br />
   <main>
-    <form @submit="filterProducts">
-      <input name="product-search" class="text-card" type="text" placeholder="Search products" v-model="searchQuery" />
-    </form>
-    <ProductList :products="filteredProducts" />
+    <TextCard title="Shop by Category" :actionLocation="'center'" class="green-background center"/>
+    <CategoryList :categories="shopStore.categories" />
     <FooterCard />
     <UserAction actionLocation="center" :actions="[basketButton]"/>
   </main>

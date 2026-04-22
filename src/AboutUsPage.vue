@@ -30,7 +30,7 @@ console.log(env)
       title="About Richmond Paper Supply Company Liverpool" 
       :subTitle="'A Family Run Business Since 1936'" 
       body="Did you know that Richmond Paper Supply’s name came about as the business was originally located just off Great Homer Street, in Richmond Row, Liverpool?<br><br>We are still proudly based in South Liverpool and today have a larger warehouse, based in Bootle L20. Come and visit us – you are most welcome." 
-      :action="contactUsButton"
+      :actions="[contactUsButton]"
     />
     <TextCard class="purple-background center" action-location="left" title="Supplying Takeaway Packaging and Catering Disposables For Over 75 years" :body="''" />
     <div style="display: flex;" class="card">
@@ -73,6 +73,7 @@ console.log(env)
   link: ''
 }]" />
     </div>
-    <FooterCard />
+    
   </main>
+  <FooterCard />
 </template>

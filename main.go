@@ -178,6 +178,86 @@ func main() {
 		}
 	})
 
+	http.HandleFunc("/custom-printed", func(w http.ResponseWriter, r *http.Request) {
+		tmpl, err := template.ParseFiles("./dist/src/pages/custom-printed.html")
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		data := struct {
+			CDNURL      string
+			ENVIRONMENT string
+		}{
+			CDNURL:      cdnURL,
+			ENVIRONMENT: environment,
+		}
+		err = tmpl.Execute(w, data)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+	})
+
+	http.HandleFunc("/samples", func(w http.ResponseWriter, r *http.Request) {
+		tmpl, err := template.ParseFiles("./dist/src/pages/samples.html")
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		data := struct {
+			CDNURL      string
+			ENVIRONMENT string
+		}{
+			CDNURL:      cdnURL,
+			ENVIRONMENT: environment,
+		}
+		err = tmpl.Execute(w, data)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+	})
+
+	http.HandleFunc("/category/news", func(w http.ResponseWriter, r *http.Request) {
+		tmpl, err := template.ParseFiles("./dist/src/pages/news.html")
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		data := struct {
+			CDNURL      string
+			ENVIRONMENT string
+		}{
+			CDNURL:      cdnURL,
+			ENVIRONMENT: environment,
+		}
+		err = tmpl.Execute(w, data)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+	})
+
+	http.HandleFunc("/contact-us", func(w http.ResponseWriter, r *http.Request) {
+		tmpl, err := template.ParseFiles("./dist/src/pages/contact-us.html")
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		data := struct {
+			CDNURL      string
+			ENVIRONMENT string
+		}{
+			CDNURL:      cdnURL,
+			ENVIRONMENT: environment,
+		}
+		err = tmpl.Execute(w, data)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+	})
+
 	http.HandleFunc("/order", func(w http.ResponseWriter, r *http.Request) {
 		body, err := io.ReadAll(r.Body)
 		if err != nil {

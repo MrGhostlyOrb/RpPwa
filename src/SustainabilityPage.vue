@@ -31,7 +31,7 @@ console.log(env)
       title="Sustainable & Eco-Friendly Food Packaging" 
       :subTitle="'Supplying takeaway packaging and catering disposables for over 75 years!'" 
       body="Richmond Paper Supply Company is a trusted eco friendly food packaging supplier. Our sustainable food packaging solutions balance performance with responsible sourcing, including kraft paper boxes for food, compostable coffee cups, paper straws for catering, and biodegradable packaging options." 
-      :action="contactUsButton"
+      :actions="[contactUsButton]"
     />
     <TextCard class="purple-background center" action-location="left" title="Packaging and catering disposables are key to the fast food, takeaway, and events industries. We help you keep up with the latest consumer trends, regulations, and innovations." :body="''" />
     <div style="display: flex;" class="card">

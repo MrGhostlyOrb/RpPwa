@@ -1,10 +1,12 @@
 import { defineStore } from 'pinia'
 import type { Product } from '../types/Product'
+import type { Category } from '../types/Category'
 
 export const useShopStore = defineStore('shop', {
   state: () => ({
     cart: [] as Array<Product>,
     products: [] as Array<Product>,
+    categories: [] as Array<Category>,
   }),
   actions: {
     addToCart(product: Product) {
@@ -12,7 +14,7 @@ export const useShopStore = defineStore('shop', {
       if (item) {
         item.quantity += 1
       } else {
-        this.cart.push(product)
+        this.cart.push({ ...product, quantity: 1 })
       }
     },
     removeFromCart(productId: string) {
@@ -20,6 +22,9 @@ export const useShopStore = defineStore('shop', {
     },
     setProducts(products: Array<Product>) {
       this.products = products
+    },
+    setCategories(categories: Array<Category>) {
+      this.categories = categories
     },
     loadCartFromSession() {
       const saved = sessionStorage.getItem('basket')

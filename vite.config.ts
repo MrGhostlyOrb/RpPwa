@@ -23,7 +23,11 @@ export default defineConfig({
         shop: 'src/pages/shop.html',
         aboutUs: 'src/pages/about-us.html',
         sustainability: 'src/pages/sustainability.html',
-      }
-    }
-  }
+        customPrinted: 'src/pages/custom-printed.html',
+        samples: 'src/pages/samples.html',
+        news: 'src/pages/news.html',
+        contactUs: 'src/pages/contact-us.html'
+      },
+    },
+  },
 })
